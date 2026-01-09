@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario</title>
+</head>
+<body>
+    <img src="https://images.ctfassets.net/rporu91m20dc/3gf0ris26vL2ArgI0xGGpH/bed0d855eeb655abe10ba8cd23758b2e/LHero_Fallout1st_FarmersMarketStand.png?q=70&fm=png" alt="mercaditofallout">
+    <script>
+// 1. Preparación del Inventario, tenática "FALLOUT", ni en el fin del mundo hay que dejar de pagar impuestos
+let inventario = [
+  "Estimulante",
+  "RAD-X",
+  "RAD-Away",
+  "Agua Purificada",
+  "Sugar Bombs"
+];
+
+let preciosBase = [50, 100, 25, 30, 55]; // precios en tapas
+let IVA = 0.19; // 19%
+
+// 2. Motor de Cálculos
+function calcularPrecioFinal(monto, descuento) {
+  
+  // Función interna para calcular IVA
+  function calcularIVA(valor) {
+    return valor * IVA;
+  }
+
+  let precioConIVA = monto + calcularIVA(monto);
+  let precioFinal = precioConIVA - (precioConIVA * descuento);
+
+  return precioFinal;
+}
+
+// 3. Reporte de Inventario
+function mostrarCatalogo(estimulanteBuscado) {
+  console.log("Catálogo de Curaciones:");
+  
+  // Ciclo FOR para mostrar catálogo
+  for (let i = 0; i < inventario.length; i++) {
+    console.log(`${inventario[i]} - Precio base: ${preciosBase[i]} tapas`);
+  }
+
+  // se aplica WHILE para buscar una curación específica
+  let i = 0;
+  let encontrada = false;
+  while (i < inventario.length) {
+    if (inventario[i] === estimulanteBuscado) {
+      console.log(`${estimulanteBuscado} está disponible en el inventario.`);
+      encontrado = true;
+      break;
+    }
+    i++;
+  }
+
+  if (!encontrado) {
+    console.log(`${estimulanteBuscado} no se encuentra en el inventario.`);
+  }
+}
+
+// 4. simulación de ventas
+function simularVentas() {
+  let continuarComprando = true;
+  let contador = 0;
+
+  do {
+    // Simulamos la compra del estimulante en la posición "contador"
+    let estimulante = inventario[contador];
+    let precioBase = preciosBase[contador];
+
+    // Aplicamos un descuento del 10% (0.10) solo como ejemplo
+    let precioFinal = calcularPrecioFinal(precioBase, 0.10);
+
+    console.log(`  Compra realizada: ${estimulante}`);
+    console.log(`   Precio final con IVA y descuento: ${precioFinal.toFixed(2)} tapas`);
+
+    contador++;
+    if (contador >= 3) { // procesamos al menos 3 productos
+      continuarComprando = false;
+    }
+  } while (continuarComprando);
+}
+
+// --- Ejecución del Script ---
+mostrarCatalogo("RAD-X"); // ejemplo de búsqueda
+simularVentas(); // simulación de ventas
+    </script>
+</body>
+</html>
